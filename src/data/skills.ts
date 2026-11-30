@@ -118,12 +118,50 @@ export const skillCategories: SkillCategory[] = [
         name: "GitHub Actions",
         context: [
           "CI pipeline that provisions the database and health-checks it on every push",
-          "Deployment workflows",
+          "GitOps platform CI: tests, image build, Trivy gate, tag promotion",
         ],
       },
       {
         name: "Terraform",
-        context: ["Infrastructure work, Springer Capital internship"],
+        context: [
+          "Infrastructure work, Springer Capital internship",
+          "Vault Kubernetes auth and policies for the GitOps platform",
+        ],
+      },
+      {
+        name: "Kubernetes (K3s)",
+        context: ["Cloud Native GitOps Platform"],
+      },
+      {
+        name: "Helm",
+        context: ["Application chart and operator installs, GitOps platform"],
+      },
+      {
+        name: "Argo CD",
+        context: ["App-of-apps GitOps with drift correction"],
+      },
+      {
+        name: "Argo Rollouts",
+        context: ["Canary releases with automatic rollback"],
+      },
+      {
+        name: "Kyverno",
+        context: ["Admission policies enforced on every workload"],
+      },
+      {
+        name: "Trivy",
+        context: ["CVE gate in the GitOps platform's CI"],
+      },
+      {
+        name: "HashiCorp Vault",
+        context: [
+          "Three-node Raft cluster with TLS (Vault HA Lab)",
+          "Secrets backend for the GitOps platform",
+        ],
+      },
+      {
+        name: "Consul",
+        context: ["Patroni's coordination store in the PostgreSQL HA lab"],
       },
       {
         name: "HashiCorp Nomad",
@@ -157,15 +195,25 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "monitoring-mlops",
     label: "Monitoring & MLOps",
-    blurb: "Observability and experiment tracking on the internship stack.",
+    blurb: "Metrics, alerts, logs and experiment tracking.",
     skills: [
       {
+        name: "Prometheus",
+        context: ["Alerts and canary analysis, GitOps platform"],
+      },
+      {
         name: "Grafana",
-        context: ["Monitoring dashboards, Springer Capital internship"],
+        context: [
+          "Monitoring dashboards, Springer Capital internship",
+          "Application dashboards, GitOps platform",
+        ],
       },
       {
         name: "Grafana Loki",
-        context: ["Log aggregation, Springer Capital internship"],
+        context: [
+          "Log aggregation, Springer Capital internship",
+          "Centralised logs with Grafana Alloy, GitOps platform",
+        ],
       },
       {
         name: "MLflow",
@@ -176,14 +224,23 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "databases",
     label: "Databases",
-    blurb: "Relational storage, managed Postgres and vector search.",
+    blurb: "Relational storage, high availability, managed Postgres and vector search.",
     skills: [
       {
         name: "PostgreSQL",
         context: [
           "Compliance platform data",
           "Document chunks, rules and audit records",
+          "Three-node high-availability clusters (PostgreSQL HA labs)",
         ],
+      },
+      {
+        name: "Patroni",
+        context: ["Leader election, switchover and automatic failover"],
+      },
+      {
+        name: "etcd",
+        context: ["Three-member coordination store for Patroni"],
       },
       {
         name: "Supabase",

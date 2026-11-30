@@ -4,8 +4,8 @@ import type { Project } from "@/types";
  * ---------------------------------------------------------------------------
  * PROJECTS
  * ---------------------------------------------------------------------------
- * All three projects are real. Detail comes from the owner's own description of
- * each build, plus the public READMEs of the compliance platform's repositories.
+ * All projects are real. Detail comes from the owner's own description of each
+ * build, plus the public READMEs of the projects' repositories.
  *
  * Array order is the order shown on `/projects`. The featured entry is the one
  * with `featured: true` — it gets the large editorial panel on the home page and
@@ -173,7 +173,311 @@ export const projects: Project[] = [
   },
 
   /* ---------------------------------------------------------------------- */
-  /* 02 — Compliance Document Review (team-built)                           */
+  /* 02 — Cloud Native GitOps Platform                                      */
+  /* ---------------------------------------------------------------------- */
+  /**
+   * Every figure below is a measured result from the repository's README and
+   * docs (tested on the running platform). No screenshot yet, so the cover is
+   * `null` and renders the "screenshot pending" frame.
+   */
+  {
+    slug: "cloud-native-gitops-platform",
+    name: "Cloud Native GitOps Platform",
+    tagline: "Kubernetes delivery platform with GitOps, automated canary rollback and Vault secrets",
+    summary:
+      "A Kubernetes platform where every push is tested, scanned and deployed through Argo CD as a canary release, checked against live Prometheus metrics and rolled back automatically if it misbehaves. Secrets come from an external Vault cluster, and the whole platform can be rebuilt from Git in about 15 minutes.",
+    year: "2026",
+    state: "completed",
+    role: "Platform engineering (solo)",
+    cover: null,
+    technologies: [
+      "Kubernetes (K3s)",
+      "Helm",
+      "Argo CD",
+      "Argo Rollouts",
+      "GitHub Actions",
+      "Trivy",
+      "Kyverno",
+      "HashiCorp Vault",
+      "Terraform",
+      "Prometheus",
+      "Grafana",
+      "Loki",
+      "Python / FastAPI",
+    ],
+    features: [
+      "CI with Trivy CVE gate; CI never touches the cluster",
+      "Argo CD app-of-apps with drift correction",
+      "Canary releases with Prometheus analysis",
+      "Automatic rollback of bad releases",
+      "Kyverno admission policies",
+      "Vault secrets via Kubernetes auth",
+      "Metrics, alerts, dashboards and logs",
+      "Tested disaster recovery",
+    ],
+    links: {
+      github: "https://github.com/toffic-dev/cloud-native-gitops-platform",
+    },
+    caseStudy: {
+      overview:
+        "A complete delivery platform built and tested end to end on a single-node K3s cluster. A git push goes through GitHub Actions (lint, tests, image build, smoke test and a Trivy scan), and the image tag is committed back to Git. Argo CD applies the change, and Argo Rollouts releases it as a canary that Prometheus measures before it is promoted.",
+      problem:
+        "Pipelines that deploy straight into a cluster need cluster credentials in CI, leave no record of what is running, and push a bad release to every user at once. Secrets and security rules are often added afterwards, and few setups are ever tested by actually rebuilding them from scratch.",
+      solution:
+        "Git is the only way in. CI builds and scans images but only commits the new tag; Argo CD (app-of-apps) reconciles the cluster to Git and reverts manual changes. Releases go to 1 of 5 pods first, and Prometheus analysis of the 5xx rate and p95 latency decides whether to continue or abort. Kyverno rejects insecure workloads at admission, and the Vault Secrets Operator delivers secrets using each pod's own ServiceAccount identity, with no static Vault tokens in the cluster.",
+      role: "Sole builder: application, CI, Helm chart, GitOps layout, policies, Vault integration with Terraform, monitoring, testing and documentation.",
+      architectureSummary:
+        "GitHub Actions builds and scans the image, pushes it to GHCR and commits the new tag to the environment values in Git. Argo CD syncs the cluster from Git; Argo Rollouts runs the canary and queries Prometheus for analysis. Kyverno guards admission, and the Vault Secrets Operator pulls secrets from an external three-node Vault HA cluster. Prometheus, Alertmanager, Grafana, Loki and Alloy provide metrics, alerts, dashboards and logs.",
+      architecture: [
+        {
+          label: "Delivery",
+          nodes: [
+            {
+              id: "ci",
+              label: "GitHub Actions",
+              detail: "Lint · test · build · Trivy gate",
+              kind: "external",
+            },
+            {
+              id: "ghcr",
+              label: "GHCR + Git",
+              detail: "Images and the new tag commit",
+              kind: "data",
+            },
+          ],
+        },
+        {
+          label: "GitOps",
+          nodes: [
+            {
+              id: "argocd",
+              label: "Argo CD",
+              detail: "App-of-apps, self-heal, prune",
+              kind: "service",
+            },
+            {
+              id: "rollouts",
+              label: "Argo Rollouts",
+              detail: "Canary 20% → 50% → 100%",
+              kind: "service",
+            },
+          ],
+        },
+        {
+          label: "Guardrails",
+          nodes: [
+            {
+              id: "kyverno",
+              label: "Kyverno",
+              detail: "Admission policies",
+              kind: "service",
+            },
+            {
+              id: "vault",
+              label: "Vault HA (external)",
+              detail: "Kubernetes auth + VSO",
+              kind: "external",
+            },
+          ],
+        },
+        {
+          label: "Observability",
+          nodes: [
+            {
+              id: "prometheus",
+              label: "Prometheus + Alertmanager",
+              detail: "Canary analysis, alerts",
+              kind: "data",
+            },
+            {
+              id: "grafana",
+              label: "Grafana + Loki",
+              detail: "Dashboards and logs",
+              kind: "data",
+            },
+          ],
+        },
+      ],
+      stack: [
+        { label: "Application", items: ["Python", "FastAPI", "Docker"] },
+        {
+          label: "Delivery",
+          items: ["GitHub Actions", "GHCR", "Trivy", "Helm", "Argo CD", "Argo Rollouts"],
+        },
+        {
+          label: "Security",
+          items: ["Kyverno", "HashiCorp Vault", "Vault Secrets Operator", "Terraform"],
+        },
+        {
+          label: "Observability",
+          items: ["Prometheus", "Alertmanager", "Grafana", "Loki", "Grafana Alloy"],
+        },
+        { label: "Cluster", items: ["K3s", "k3d"] },
+      ],
+      keyFeatures: [
+        "CI fails on fixable HIGH or CRITICAL CVEs and pushes only images that pass",
+        "CI has no cluster access; it only commits the new image tag to Git",
+        "Argo CD app-of-apps with automatic sync, pruning and drift correction",
+        "Canary releases analysed on 5xx rate and p95 latency",
+        "Five Kyverno policies: non-root, no privilege escalation, resource limits, probes, trusted registries",
+        "Secrets from Vault through Kubernetes auth, with no static tokens in the cluster",
+        "Application alerts, Grafana dashboards and centralised logs",
+        "One-command bootstrap script and a disaster-recovery runbook",
+      ],
+      challenges: [
+        {
+          problem:
+            "Replacing the Deployment with an Argo Rollout caused about 50 seconds of downtime: Argo CD pruned the old Deployment before the new pods were ready.",
+          solution:
+            "Set PruneLast so old resources are removed only after every new resource is healthy, and treated the change as a migration to be tested under traffic.",
+        },
+        {
+          problem:
+            "The admission policies blocked legitimate third-party workloads, including Helm hook Jobs and an operator's injected sidecar.",
+          solution:
+            "Scoped the probe rule to long-running workloads and fixed the charts' configuration instead of adding broad exemptions, after testing every policy with a server-side dry run.",
+        },
+        {
+          problem:
+            "During the disaster-recovery drill, Terraform failed with a confusing error because it ran before Argo CD had recreated a Secret it depended on.",
+          solution:
+            "Added a precondition with a clear message and a check in the runbook, so the recovery procedure itself was fixed by the drill.",
+        },
+      ],
+      results: [
+        "0 of 2,040 requests failed during a deployment under constant traffic.",
+        "A deliberately faulty release (30% errors, health checks green) was aborted automatically at the 20% step, so 3.8% of requests were affected instead of 30%.",
+        "All 7 deliberately insecure test workloads were rejected by Kyverno.",
+        "A secret rotated in Vault reached the pods 24 s later through a zero-downtime restart.",
+        "After deleting the whole cluster, the app was back in 8.5 minutes and the full platform in 15.5, with no loss of configuration or secrets.",
+      ],
+      screenshots: [],
+      lessons: [
+        "Replacing one kind of workload with another is a migration, not a normal release. It needs to be tested under traffic, including the order in which old resources are removed.",
+        "Admission policies have to be tested against third-party charts before they are enforced. Where a rule is valid, fix the chart's configuration; where it genuinely doesn't fit, use a narrow, documented exception.",
+        "A disaster-recovery drill tests the procedure as much as the platform. The rebuild surfaced an ordering problem that would have cost time in a real incident.",
+        "Measuring behaviour instead of assuming it found most of the problems: several chart defaults (memory limits, security contexts) only failed under real load.",
+      ],
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  /* 03 — HashiCorp Vault HA Lab                                            */
+  /* ---------------------------------------------------------------------- */
+  {
+    slug: "vault-ha-lab",
+    name: "HashiCorp Vault HA Lab",
+    tagline: "Three-node Vault cluster with Raft storage, TLS and tested leader failover",
+    summary:
+      "A three-node HashiCorp Vault cluster on Docker Compose using Integrated Raft storage and TLS from a private certificate authority. Leader failover, node recovery, audit logging and least-privilege access were tested, and the cluster now serves as the secrets backend for the GitOps platform.",
+    year: "2026",
+    state: "in-progress",
+    role: "Infrastructure (solo)",
+    cover: null,
+    technologies: ["HashiCorp Vault", "Raft", "Docker Compose", "TLS / OpenSSL", "Linux"],
+    features: [
+      "Three-node Raft cluster, no Consul dependency",
+      "TLS with per-node certificates",
+      "Leader failover and node recovery",
+      "File audit logging",
+      "KV v2, userpass and least-privilege policy",
+      "Raft snapshots for backup",
+    ],
+    links: {
+      github: "https://github.com/toffic-dev/vault-ha-lab",
+    },
+    caseStudy: {
+      overview:
+        "A highly available HashiCorp Vault deployment: three nodes running Vault 1.21 with Integrated Raft storage, each with its own TLS certificate signed by a private CA. The cluster was initialised with Shamir unsealing and tested for failover, recovery, access control and backup.",
+      problem:
+        "A single Vault server is a single point of failure for every application that depends on it. High availability, TLS, audit logging and backups have to be designed in and tested, not assumed.",
+      solution:
+        "Three Vault nodes form one Raft cluster on an internal Docker network, with API ports bound to localhost only. Certificates carry DNS and IP SANs for every endpoint, audit logs go to separate persistent volumes, and access is granted through narrowly scoped policies instead of the root token.",
+      role: "Sole builder: certificates, Vault configuration, cluster operations, testing and documentation.",
+      architectureSummary:
+        "Clients can reach any of the three nodes over TLS. One node is the active leader and the others are standbys; each keeps its own copy of the Raft data, and a new leader is elected automatically if the active node fails.",
+      architecture: [
+        {
+          label: "Clients",
+          nodes: [
+            {
+              id: "clients",
+              label: "Vault clients",
+              detail: "CLI, apps, Kubernetes (VSO)",
+              kind: "client",
+            },
+          ],
+        },
+        {
+          label: "Cluster",
+          nodes: [
+            { id: "v1", label: "vault-1", detail: "TLS · Raft voter", kind: "service" },
+            { id: "v2", label: "vault-2", detail: "TLS · Raft voter", kind: "service" },
+            { id: "v3", label: "vault-3", detail: "TLS · Raft voter", kind: "service" },
+          ],
+        },
+        {
+          label: "Storage",
+          nodes: [
+            {
+              id: "raft",
+              label: "Integrated Raft",
+              detail: "Replicated on every node",
+              kind: "data",
+            },
+            {
+              id: "audit",
+              label: "Audit volumes",
+              detail: "One per node",
+              kind: "data",
+            },
+          ],
+        },
+      ],
+      stack: [
+        { label: "Secrets", items: ["HashiCorp Vault 1.21", "Integrated Raft", "Shamir seal"] },
+        { label: "Platform", items: ["Docker Compose", "OpenSSL private CA", "Linux"] },
+      ],
+      keyFeatures: [
+        "Three-node Integrated Raft cluster with automatic leader election",
+        "Per-node TLS certificates with DNS and IP SANs",
+        "File audit device on separate persistent volumes",
+        "KV v2 secrets engine with userpass authentication",
+        "Read-only policy scoped to a single secret",
+        "Raft snapshot created and inspected",
+      ],
+      challenges: [
+        {
+          problem:
+            "Stopping the active node had to be proven to fail over cleanly, and the failed node had to come back as a full member.",
+          solution:
+            "Stopped vault-1 and confirmed vault-2 took over as leader automatically, then restarted and unsealed vault-1 and verified it rejoined as a voting Raft member.",
+        },
+        {
+          problem:
+            "Git Bash on Windows rewrote Linux paths and certificate subjects passed to Docker and OpenSSL, and Windows curl could not check revocation against a private CA.",
+          solution:
+            "Used MSYS_NO_PATHCONV=1 for those commands and curl's --ssl-no-revoke option, and documented both workarounds.",
+        },
+      ],
+      results: [
+        "Leader failover and node recovery passed, with all three nodes confirmed as Raft voters afterwards.",
+        "Least-privilege policy verified: read allowed, write denied with HTTP 403.",
+        "Audit log verified to exist and grow as requests were processed.",
+        "Snapshot created and inspected; the restore test is still pending.",
+        "In use as the external secrets backend for the Cloud Native GitOps Platform.",
+      ],
+      screenshots: [],
+      lessons: [
+        "High availability only counts once it has been tested: stopping the leader and recovering the failed node showed exactly what an operator has to do (unsealing) after a restart.",
+        "Private keys, unseal keys, root tokens and snapshots must never reach Git, so the .gitignore was written before the first commit.",
+        "Audit logs and backups belong on separate storage from the data they protect. In production, audit logs should be forwarded to central, access-controlled storage.",
+      ],
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  /* 04 — Compliance Document Review (team-built)                           */
   /* ---------------------------------------------------------------------- */
   {
     slug: "compliance-document-review",
@@ -370,7 +674,59 @@ export const projects: Project[] = [
   },
 
   /* ---------------------------------------------------------------------- */
-  /* 03 — PharmaDesk                                                        */
+  /* 05 — PostgreSQL HA Lab (Patroni + etcd)                                */
+  /* ---------------------------------------------------------------------- */
+  {
+    slug: "postgresql-ha-patroni-etcd",
+    name: "PostgreSQL HA Lab: Patroni + etcd",
+    tagline: "Three-node PostgreSQL cluster with automatic failover on Ubuntu VMs",
+    summary:
+      "A three-node PostgreSQL 18 cluster managed by Patroni with a three-member etcd cluster for leader election, on Ubuntu Server VMs. A planned switchover, an automatic failover and replica recovery were tested, and the test data was confirmed on all three nodes afterwards.",
+    year: "2026",
+    state: "completed",
+    role: "Infrastructure (solo)",
+    cover: null,
+    technologies: ["PostgreSQL 18", "Patroni", "etcd", "Ubuntu Server", "VMware", "systemd"],
+    features: [
+      "Streaming replication to two replicas",
+      "Planned switchover with patronictl",
+      "Automatic failover on primary loss",
+      "Failed node rejoins as a replica",
+      "Data verified on all nodes",
+    ],
+    links: {
+      github: "https://github.com/toffic-dev/patroni-postgresql-ha-lab",
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  /* 06 — PostgreSQL HA Lab (Patroni + Consul)                              */
+  /* ---------------------------------------------------------------------- */
+  {
+    slug: "postgresql-ha-patroni-consul",
+    name: "PostgreSQL HA Lab: Patroni + Consul",
+    tagline: "The same HA cluster with Consul as Patroni's coordination store",
+    summary:
+      "A three-node PostgreSQL 18 cluster with Patroni using a Consul server cluster as its distributed configuration store. Streaming replication, a controlled switchover and automatic failover were tested, with the former leader rejoining as a replica and zero replication lag.",
+    year: "2026",
+    state: "completed",
+    role: "Infrastructure (solo)",
+    cover: null,
+    technologies: ["PostgreSQL 18", "Patroni", "Consul", "Ubuntu Server", "VMware"],
+    features: [
+      "Consul as Patroni's DCS",
+      "Streaming replication with zero lag",
+      "Controlled switchover",
+      "Automatic failover and recovery",
+      "Documented with screenshots",
+    ],
+    links: {
+      github: "https://github.com/toffic-dev/patroni-consul-ha-lab",
+    },
+  },
+
+  /* ---------------------------------------------------------------------- */
+  /* 07 — PharmaDesk                                                        */
   /* ---------------------------------------------------------------------- */
   {
     slug: "pharmadesk",

@@ -97,13 +97,15 @@ export function GitHub() {
                     )}
 
                     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <span className="meta flex items-center gap-2 text-muted">
-                        <span
-                          aria-hidden="true"
-                          className="h-2 w-2 rounded-full bg-accent"
-                        />
-                        {repository.language}
-                      </span>
+                      {repository.language && (
+                        <span className="meta flex items-center gap-2 text-muted">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full bg-accent"
+                          />
+                          {repository.language}
+                        </span>
+                      )}
                       {repository.topics && repository.topics.length > 0 && (
                         <TagList items={repository.topics} />
                       )}

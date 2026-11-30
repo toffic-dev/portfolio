@@ -1,4 +1,5 @@
 import { earnedCertificates } from "@/data/certificates";
+import { projects } from "@/data/projects";
 import { skillCount } from "@/data/skills";
 import type { StatHighlight } from "@/types";
 
@@ -80,7 +81,8 @@ export const site = {
    * cannot drift.
    */
   stats: [
-    { label: "Projects Built", value: "3" },
+    /* Derived from the projects list so the two cannot drift apart. */
+    { label: "Projects Built", value: String(projects.length) },
     /* Derived from the skills list so the headline figure and the Skills
        section cannot drift apart. */
     { label: "Technologies", value: String(skillCount) },
@@ -133,12 +135,12 @@ export const site = {
   github: {
     heading: "Building software and learning in public.",
     blurb:
-      "Four public repositories from a team-built compliance platform: the frontend, the backend, the data-engineering pipeline, and the environment that runs them together.",
+      "Infrastructure labs and a GitOps platform, each documented with tested results, alongside the repositories of a team-built compliance platform.",
     /* Read from the public profile. `Contributions` is hand-maintained — the REST
        API does not expose the contribution graph — so it needs revisiting if the
        profile moves on. */
     stats: [
-      { label: "Repositories", value: "4" },
+      { label: "Repositories", value: "12" },
       { label: "Contributions", value: "8" },
     ] satisfies StatHighlight[],
   },

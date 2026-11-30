@@ -14,7 +14,8 @@ export interface RepositoryCard {
   name: string;
   /** Omitted when the repository carries no description on GitHub. */
   description?: string;
-  language: string;
+  /** Omitted when GitHub detects no language (documentation-only repos). */
+  language?: string;
   topics?: string[];
   /** Omitted when zero — an empty metric is not worth advertising. */
   stars?: string;
@@ -24,6 +25,33 @@ export interface RepositoryCard {
 export const githubProfileUrl = "https://github.com/toffic-dev";
 
 export const repositories: RepositoryCard[] = [
+  {
+    name: "cloud-native-gitops-platform",
+    description:
+      "Kubernetes delivery platform: GitHub Actions with a Trivy gate, Argo CD app-of-apps, Argo Rollouts canaries with automatic rollback, Kyverno policies, Vault secrets and a tested disaster-recovery runbook.",
+    language: "Python",
+    url: "https://github.com/toffic-dev/cloud-native-gitops-platform",
+  },
+  {
+    name: "vault-ha-lab",
+    description:
+      "Three-node HashiCorp Vault cluster with Integrated Raft storage and TLS, with tested leader failover, audit logging and a least-privilege policy.",
+    language: "HCL",
+    url: "https://github.com/toffic-dev/vault-ha-lab",
+  },
+  {
+    name: "patroni-postgresql-ha-lab",
+    description:
+      "Three-node PostgreSQL high availability with Patroni and etcd: streaming replication, switchover, automatic failover and replica recovery.",
+    url: "https://github.com/toffic-dev/patroni-postgresql-ha-lab",
+  },
+  {
+    name: "patroni-consul-ha-lab",
+    description:
+      "Three-node PostgreSQL high availability lab using Patroni and Consul on Ubuntu VMs.",
+    language: "HCL",
+    url: "https://github.com/toffic-dev/patroni-consul-ha-lab",
+  },
   {
     name: "compliance-document-review-backend",
     description:
@@ -54,4 +82,4 @@ export const repositories: RepositoryCard[] = [
 ];
 
 /** Repository languages reported by GitHub, used as the profile's tech list. */
-export const githubTopics = ["TypeScript", "Python", "Shell"];
+export const githubTopics = ["TypeScript", "Python", "HCL", "Shell"];

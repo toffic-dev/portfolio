@@ -63,9 +63,9 @@ export function Projects() {
           </ul>
 
           <p className="meta mt-8 text-muted">
-            Every project above uses a real screenshot. Per-project links are
-            still being collected — PitchPlay has no repository yet, and no
-            project has a live URL.
+            Screenshots for the infrastructure projects are still being added.
+            PitchPlay has no public repository yet, and no project has a live
+            URL.
           </p>
         </div>
       </div>
