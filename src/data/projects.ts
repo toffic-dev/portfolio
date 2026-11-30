@@ -177,8 +177,8 @@ export const projects: Project[] = [
   /* ---------------------------------------------------------------------- */
   /**
    * Every figure below is a measured result from the repository's README and
-   * docs (tested on the running platform). No screenshot yet, so the cover is
-   * `null` and renders the "screenshot pending" frame.
+   * docs (tested on the running platform). The cover is an overview
+   * illustration supplied by the owner (1672×941, 16:9), not a UI capture.
    */
   {
     slug: "cloud-native-gitops-platform",
@@ -189,7 +189,10 @@ export const projects: Project[] = [
     year: "2026",
     state: "completed",
     role: "Platform engineering (solo)",
-    cover: null,
+    cover: {
+      src: "/projects/cloud-native-gitops-platform-overview.png",
+      alt: "Overview illustration of the Cloud Native GitOps Platform: developer push, GitHub Actions, container registry and the Kubernetes platform (Argo CD, Helm, Vault, Argo Rollouts), followed by observability, security, the live application and backup.",
+    },
     technologies: [
       "Kubernetes (K3s)",
       "Helm",
@@ -351,7 +354,13 @@ export const projects: Project[] = [
         "A secret rotated in Vault reached the pods 24 s later through a zero-downtime restart.",
         "After deleting the whole cluster, the app was back in 8.5 minutes and the full platform in 15.5, with no loss of configuration or secrets.",
       ],
-      screenshots: [],
+      screenshots: [
+        {
+          src: "/projects/cloud-native-gitops-platform-overview.png",
+          alt: "Overview illustration of the Cloud Native GitOps Platform: developer push, GitHub Actions, container registry and the Kubernetes platform (Argo CD, Helm, Vault, Argo Rollouts), followed by observability, security, the live application and backup.",
+          caption: "Platform overview: from a git push through CI, GitOps and canary delivery to monitoring and recovery.",
+        },
+      ],
       lessons: [
         "Replacing one kind of workload with another is a migration, not a normal release. It needs to be tested under traffic, including the order in which old resources are removed.",
         "Admission policies have to be tested against third-party charts before they are enforced. Where a rule is valid, fix the chart's configuration; where it genuinely doesn't fit, use a narrow, documented exception.",
@@ -373,7 +382,10 @@ export const projects: Project[] = [
     year: "2026",
     state: "in-progress",
     role: "Infrastructure (solo)",
-    cover: null,
+    cover: {
+      src: "/projects/vault-ha-lab-overview.png",
+      alt: "Overview illustration of the Vault HA Lab: three Vault nodes in a Docker Compose environment sharing Integrated Raft storage, with TLS, HA and cluster status.",
+    },
     technologies: ["HashiCorp Vault", "Raft", "Docker Compose", "TLS / OpenSSL", "Linux"],
     features: [
       "Three-node Raft cluster, no Consul dependency",
@@ -467,7 +479,13 @@ export const projects: Project[] = [
         "Snapshot created and inspected; the restore test is still pending.",
         "In use as the external secrets backend for the Cloud Native GitOps Platform.",
       ],
-      screenshots: [],
+      screenshots: [
+        {
+          src: "/projects/vault-ha-lab-overview.png",
+          alt: "Overview illustration of the Vault HA Lab: three Vault nodes in a Docker Compose environment sharing Integrated Raft storage, with TLS, HA and cluster status.",
+          caption: "Cluster overview: three Vault nodes on Docker Compose sharing Integrated Raft storage over TLS.",
+        },
+      ],
       lessons: [
         "High availability only counts once it has been tested: stopping the leader and recovering the failed node showed exactly what an operator has to do (unsealing) after a restart.",
         "Private keys, unseal keys, root tokens and snapshots must never reach Git, so the .gitignore was written before the first commit.",

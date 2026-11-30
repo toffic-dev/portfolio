@@ -1,6 +1,7 @@
 # Project assets
 
-Screenshots for all three projects live here. Each file is referenced at most
+Project images live here. The GitOps and Vault images are overview
+illustrations rather than UI captures; the two PostgreSQL HA labs have none yet. Each file is referenced at most
 twice: as the project `cover` in `src/data/projects.ts`, and — where the project
 has a case study — in that case study's `screenshots` array with a caption.
 
@@ -9,6 +10,8 @@ has a case study — in that case study's `screenshots` array with a caption.
 | `pitchplay-gh-landing.png` | PitchPlay GH | 1918×935 | 2.05:1 | `contain` |
 | `compliance-document-review-landing.png` | Compliance Document Review App | 1904×1069 | 1.78:1 | `cover` (default) |
 | `pharmadesk-dashboard.png` | PharmaDesk | 1918×1075 | 1.78:1 | `cover` (default) |
+| `cloud-native-gitops-platform-overview.png` | Cloud Native GitOps Platform | 1672×941 | 1.78:1 | `cover` (default) |
+| `vault-ha-lab-overview.png` | HashiCorp Vault HA Lab | 1672×941 | 1.78:1 | `cover` (default) |
 
 ```ts
 cover: {
